@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mermaid Studio — Editor & Visualizador Interativo de Diagramas</title>
+  <meta name="description" content="Editor profissional interativo em tempo real para diagramas Mermaid.js com suporte a temas, exportação em PNG/SVG de alta resolução, zoom/pan e galeria de templates.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Mermaid.js -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Mermaid Studio</h1>
+        <span class="badge">PRO</span>
+      </div>
+    </div>
+
+    <!-- Templates Quick Dropdown -->
+    <div class="header-center">
+      <div class="template-selector-wrap">
+        <label for="templateSelect" class="sr-only">Templates</label>
+        <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18M9 21V9"/>
+        </svg>
+        <select id="templateSelect" class="glass-select">
+          <option value="" disabled selected>📂 Carregar Exemplo / Template...</option>
+          <optgroup label="Arquitetura de IA & Cloud">
+            <option value="rag-architecture">Enterprise RAG + Guardrails LGPD & RBAC</option>
+            <option value="ai-cost-split">Distribuição de Custos AI FinOps (Pizza)</option>
+          </optgroup>
+          <optgroup label="Fluxogramas & Lógica">
+            <option value="flowchart-decision">Fluxograma de Roteamento de LLMs</option>
+            <option value="sequence-auth">Diagrama de Sequência (API + MCP Agent)</option>
+            <option value="state-machine">Máquina de Estados (Pipeline de Agente)</option>
+          </optgroup>
+          <optgroup label="Arquitetura & Dados">
+            <option value="class-diagram">📐 Diagrama de Classes</option>
+            <option value="er-diagram">🗄️ Entidade-Relacionamento (Banco de Dados)</option>
+            <option value="git-graph">🌿 Git Branching Flow</option>
+            <option value="c4-context">🏛️ C4 Architecture Context</option>
+          </optgroup>
+          <optgroup label="Gestão & Visualização">
+            <option value="gantt-chart">📅 Gráfico de Gantt (Cronograma)</option>
+            <option value="mindmap">🧠 Mapa Mental</option>
+            <option value="user-journey">🚀 Jornada do Usuário</option>
+            <option value="pie-market">🥧 Gráfico de Pizza Geral</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Theme Switcher -->
+      <div class="action-group">
+        <label for="mermaidThemeSelect" class="action-label">Tema do Diagrama:</label>
+        <select id="mermaidThemeSelect" class="glass-select-compact">
+          <option value="dark" selected>Escuro (Dark)</option>
+          <option value="default">Padrão Claro</option>
+          <option value="forest">Forest (Verde)</option>
+          <option value="neutral">Neutro (Cinza)</option>
+          <option value="base">Base Custom</option>
+        </select>
+      </div>
+
+      <!-- Export Buttons -->
+      <div class="dropdown">
+        <button id="exportDropdownBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Exportar</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div id="exportMenu" class="dropdown-menu">
+          <button id="btnExportPng" class="dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Baixar PNG em Alta Resolução (2x)</span>
+          </button>
+          <button id="btnExportSvg" class="dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Baixar Vetor SVG</span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button id="btnCopySvg" class="dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar Código SVG</span>
+          </button>
+          <button id="btnCopyMarkdown" class="dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Copiar Bloco Markdown</span>
+          </button>
+          <button id="btnShareUrl" class="dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Copiar Link com Diagrama</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container (Split Layout) -->
+  <main class="app-workspace" id="appWorkspace">
+    
+    <!-- Left: Code Editor Pane -->
+    <section class="pane editor-pane" id="editorPane">
+      <div class="pane-header">
+        <div class="pane-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <h2>Código Mermaid</h2>
+        </div>
+        <div class="pane-controls">
+          <button id="btnFormatCode" class="btn-icon" title="Formatar e Limpar Código">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/>
+            </svg>
+          </button>
+          <button id="btnClearCode" class="btn-icon" title="Limpar Editor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+          <button id="btnToggleEditor" class="btn-icon" title="Recolher/Expandir Editor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Body -->
+      <div class="editor-wrapper">
+        <div class="line-numbers" id="lineNumbers"></div>
+        <textarea id="mermaidEditor" spellcheck="false" placeholder="Digite seu código Mermaid aqui..."></textarea>
+      </div>
+
+      <!-- Status Bar / Error Banner -->
+      <div class="editor-statusbar" id="editorStatusBar">
+        <div class="status-indicator">
+          <span class="status-dot online"></span>
+          <span id="statusMessage">Renderizado com sucesso</span>
+        </div>
+        <div class="stats-info" id="statsInfo">Linhas: 1 | Caracteres: 0</div>
+      </div>
+
+      <!-- Error Toast/Banner -->
+      <div class="error-banner" id="errorBanner" style="display: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="error-content">
+          <strong>Erro de Sintaxe Mermaid:</strong>
+          <p id="errorMessage"></p>
+        </div>
+        <button id="btnCloseError" class="btn-close-error">&times;</button>
+      </div>
+    </section>
+
+    <!-- Resizer Divider -->
+    <div class="resizer" id="dragResizer" title="Arraste para redimensionar"></div>
+
+    <!-- Right: Preview / Canvas Pane -->
+    <section class="pane preview-pane" id="previewPane">
+      <div class="pane-header">
+        <div class="pane-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <h2>Visualização em Tempo Real</h2>
+        </div>
+
+        <!-- Canvas Floating Controls -->
+        <div class="canvas-controls">
+          <!-- Background Mode Selector -->
+          <div class="bg-selector" title="Estilo de Fundo">
+            <button class="bg-btn active" data-bg="dots" title="Grade de Pontos"></button>
+            <button class="bg-btn" data-bg="grid" title="Grade Linear"></button>
+            <button class="bg-btn" data-bg="dark" title="Escuro Puro"></button>
+            <button class="bg-btn" data-bg="light" title="Branco / Claro"></button>
+          </div>
+
+          <div class="divider-vertical"></div>
+
+          <!-- Zoom & Pan Controls -->
+          <button id="btnZoomOut" class="btn-icon" title="Diminuir Zoom (Scroll para baixo)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <span id="zoomLevelText" class="zoom-text">100%</span>
+          <button id="btnZoomIn" class="btn-icon" title="Aumentar Zoom (Scroll para cima)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button id="btnFitScreen" class="btn-icon" title="Ajustar à Tela (Fit Screen)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button id="btnResetZoom" class="btn-icon" title="Resetar Posição e Zoom 100%">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btnFullscreen" class="btn-icon" title="Tela Cheia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Viewport -->
+      <div class="canvas-viewport bg-dots" id="canvasViewport">
+        <div class="canvas-pan-container" id="panContainer">
+          <div id="mermaidRenderOutput" class="mermaid-output"></div>
+        </div>
+        
+        <!-- Helpful Overlay Prompt on Pan -->
+        <div class="canvas-hint" id="canvasHint">
+          <span>💡 Dica: Arraste para mover o diagrama &bull; Scroll para Zoom</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toastNotification" class="toast-notification" style="display: none;">
+    <svg id="toastIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+      <polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span id="toastMessage">Texto copiado para a área de transferência!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
