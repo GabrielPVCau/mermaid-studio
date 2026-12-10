@@ -1,79 +1,112 @@
+[🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)
+
 # 🧜‍♂️ Mermaid Studio
 
-> **Editor & Visualizador Interativo em Tempo Real para Diagramas Mermaid.js** com suporte a temas, exportação de alta resolução (PNG/SVG), zoom/pan interativo e galeria de templates pronta para uso.
+> **Real-time interactive editor and viewer for Mermaid.js diagrams** featuring debounced live rendering, an interactive pan & zoom canvas, 13 built-in architecture/AI templates, dynamic themes, URL hash sharing, and high-resolution PNG/SVG export — with zero build steps.
 
-![Mermaid Studio Banner](https://img.shields.io/badge/Mermaid.js-v10.9-blue?style=for-the-badge&logo=mermaid)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Zero Config](https://img.shields.io/badge/Build-Vanilla%20JS%20%2F%20HTML5%20%2F%20CSS3-orange?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://gabrielpvcau.github.io/mermaid-studio/)
+[![Mermaid.js](https://img.shields.io/badge/Mermaid.js-v10.9.1-ff3670?style=for-the-badge&logo=mermaid&logoColor=white)](https://mermaid.js.org/)
+[![Vanilla JS](https://img.shields.io/badge/Build-Vanilla%20JS%20%2F%20HTML5%20%2F%20CSS3-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)](#project-structure)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
----
-
-## ✨ Principais Funcionalidades
-
-- ⚡ **Renderização ao Vivo Debounced**: Visualização instantânea em tempo real enquanto você digita.
-- 🔍 **Motor Interativo de Pan & Zoom**:
-  - Arraste livre pelo canvas com o mouse;
-  - Zoom suave via Scroll / Botões (`+`, `-`);
-  - Auto-ajuste inteligente à tela (*Fit Screen*);
-  - Reset rápido para 100%.
-- 🎨 **Galeria Completa de Templates Integrada**:
-  - **Enterprise RAG + Guardrails LGPD & RBAC** (Template padrão)
-  - **FinOps & Roteamento de LLMs**
-  - **Sequência de Agentes + MCP, Máquina de Estados, C4 Architecture & ER**
-  - **Estratégia 80/20 Oficina Mecânica**
-  - **Fluxogramas de Decisão (Flowcharts)**
-  - **Diagramas de Sequência (Sequence Diagrams)**
-  - **Máquinas de Estados (State Diagrams)**
-  - **Diagramas de Classes e Entidade-Relacionamento (ER)**
-  - **Gráficos de Gantt, Mapas Mentais (Mindmaps) e Git Graphs**
-  - **Diagramas de Arquitetura C4 e Jornadas do Usuário (User Journey)**
-- 🌓 **Temas Dinâmicos**: *Dark (Padrão)*, *Forest*, *Neutral*, *Base* e *Light*.
-- 🖼️ **Estilos de Fundo Customizáveis**: Grade de Pontos (*Dots*), Grade Linear (*Grid*), Escuro Puro e Branco.
-- 💾 **Exportação Profissional**:
-  - Download de **PNG em Alta Resolução (Retina 2x)** com fundo transparente ou sólido;
-  - Download de **Vetor SVG Puro** pronto para Illustrator / Figma / Web;
-  - Copiar código SVG para clipboard com 1 clique;
-  - Copiar bloco Markdown (` ```mermaid `) formatado;
-  - Compartilhamento via link com código embutido no URL hash.
-- 🛡️ **Painel de Erro Amigável**: Tratamento de erros de sintaxe sem quebrar o canvas, apontando a linha e o motivo.
-- 📱 **Design Responsivo & Glassmorphism**: Interface moderna, limpa e com divisórias redimensionáveis.
+> **🚀 [Try the Live Demo on GitHub Pages →](https://gabrielpvcau.github.io/mermaid-studio/)**  
+> No installation required — write, preview, and export diagrams directly in your browser.
 
 ---
 
-## 🚀 Como Executar Localmente
+## ✨ Key Features
 
-Como o projeto é construído com **tecnologia web nativa pura (Vanilla HTML, CSS & JavaScript)**, não é necessário compilar ou instalar dependências pesadas.
+- ⚡ **Debounced Live Rendering**: Instant preview while typing (250 ms debounce) with synchronized line numbers, line/character counters, and code indentation formatting.
+- 🔍 **Interactive Pan & Zoom Engine**:
+  - Click-and-drag panning across the canvas;
+  - Cursor-centered smooth wheel zoom and `+` / `-` toolbar controls (`15%` to `500%`);
+  - Smart **Fit to Screen** auto-centering, **100% Reset**, and **Fullscreen** toggle;
+  - Draggable split-pane resizer (`20%`–`80%`) and collapsible editor pane.
+- 🎨 **13 Built-in Templates**:
+  - **AI & Cloud Architecture**: Enterprise RAG + LGPD Guardrails & RBAC *(default)*, AI FinOps Cost Distribution
+  - **Flowcharts & Logic**: LLM Routing Decision Flowchart, API + MCP Agent Sequence Diagram, Agent Pipeline State Machine
+  - **Architecture & Data**: Class Diagram, Entity-Relationship (ER) Diagram, Git Branching Flow, C4 Architecture Context
+  - **Planning & Visualization**: Gantt Chart, Mindmap, User Journey, Query Routing Pie Chart
+- 🌓 **Dynamic Themes & Canvas Backgrounds**:
+  - 5 Mermaid themes: `dark` *(default)*, `default`, `forest`, `neutral`, and `base`
+  - 4 viewport backgrounds: Dotted Grid (`dots`), Linear Grid (`grid`), Pure Dark (`dark`), and Light (`light`)
+- 💾 **Professional Export & Sharing**:
+  - **2x Retina PNG Download** rendered via HTML5 Canvas (`#FFFFFF` on light background, `#0B0F17` on dark styles)
+  - **Pure SVG Vector Download** with XML namespaces preserved for Figma, Illustrator, and web embeds
+  - **1-Click Copy**: copy raw SVG markup, formatted ` ```mermaid ` Markdown fence, or a shareable `#code=` Base64 URL
+  - **Auto-Persistence**: automatically saves editor code, theme, and canvas background in `localStorage`
+- 🛡️ **Non-Blocking Syntax Error Banner**: Displays Mermaid parse errors clearly without breaking the workspace or losing your diagram state.
 
-### Opção 1: Abrir diretamente no navegador
-Basta dar dois cliques no arquivo `index.html` ou abrir no seu navegador preferido (Chrome, Edge, Firefox).
+---
 
-### Opção 2: Usar um servidor HTTP local simples
-Se preferir rodar via Python ou Node:
+## 🏗️ Architecture & Workflow
 
-```bash
-# Via Python
-python -m http.server 8080
+```mermaid
+flowchart LR
+    subgraph Input["State & Input"]
+        HASH["URL #code= Base64"] --> INIT["DOMContentLoaded<br/>loadFromHash / localStorage"]
+        TMPL["13 Built-in Templates"] --> EDITOR["Code Editor<br/>(250ms Debounce)"]
+        INIT --> EDITOR
+    end
 
-# Ou via Node / npx
-npx serve .
+    subgraph Engine["Rendering & Canvas (app.js)"]
+        EDITOR --> MERMAID["mermaid.initialize()<br/>mermaid.render()"]
+        MERMAID -->|Valid| VIEW["Interactive Viewport<br/>Pan · Zoom · Fit Screen"]
+        MERMAID -->|Syntax Error| ERR["Error Banner &<br/>Status Indicator"]
+    end
+
+    subgraph Output["Export & Sharing"]
+        VIEW --> SVG["XMLSerializer SVG"]
+        SVG --> DL_SVG["Download .svg / Copy SVG"]
+        SVG --> CANVAS["HTML5 Canvas (2x Scale)<br/>Download .png"]
+        EDITOR --> SHARE["Copy Markdown /<br/>#code= Share URL"]
+    end
 ```
 
-Acesse: `http://localhost:8080`
-
 ---
 
-## ⌨️ Atalhos de Teclado Úteis
+## 📁 Project Structure
 
-| Atalho | Ação |
+| File | Purpose |
 | :--- | :--- |
-| `Tab` | Indentação inteligente de 2 espaços no editor |
-| `Ctrl + Enter` / `Cmd + Enter` | Forçar re-renderização imediata |
-| `Ctrl + S` / `Cmd + S` | Exportar e baixar PNG |
-| `Scroll do Mouse` | Zoom in / Zoom out centrado no cursor |
-| `Arrastar Canvas` | Panorâmica (Pan) |
+| [`index.html`](index.html) | Split-pane application shell, toolbar, template selector, export menu, and Mermaid.js v10.9.1 CDN loader |
+| [`app.js`](app.js) | Templates, state & `localStorage` management, debounced rendering, pan/zoom engine, and SVG/PNG/URL exporters |
+| [`index.css`](index.css) | Dark-first glassmorphism design system, responsive layout, background patterns, and toast/error styling |
+| [`LICENSE`](LICENSE) | MIT License |
 
 ---
 
-## 📄 Licença
+## 🚀 Run Locally
 
-Distribuído sob a licença **MIT**. Consulte `LICENSE` para mais detalhes.
+Because Mermaid Studio uses **zero-build Vanilla HTML, CSS, and JavaScript**, there are no dependencies to install or bundle.
+
+### Option 1: Open directly in your browser
+Open [`index.html`](index.html) directly in Chrome, Edge, or Firefox (or visit the [Live Demo](https://gabrielpvcau.github.io/mermaid-studio/)).
+
+### Option 2: Serve via a local HTTP server
+```bash
+# Using Python
+python -m http.server 8080
+
+# Or using Node.js / npx
+npx serve .
+```
+Then open `http://localhost:8080`.
+
+---
+
+## ⌨️ Keyboard Shortcuts & Controls
+
+| Shortcut / Action | Behavior |
+| :--- | :--- |
+| `Tab` | Insert 2-space indentation in the editor |
+| `Ctrl + Enter` / `Cmd + Enter` | Force immediate diagram re-render |
+| `Ctrl + S` / `Cmd + S` | Export and download high-res PNG |
+| `Mouse Wheel` | Cursor-centered zoom in / zoom out |
+| `Drag Canvas` | Pan across the diagram viewport |
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
