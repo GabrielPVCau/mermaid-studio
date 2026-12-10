@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax check app.js
+        run: node --check app.js
+
+      - name: Verify index.html asset references
+        run: |
+          node << 'EOF'
+          const fs = require("fs");
+
+          const html = fs.readFileSync("index.html", "utf8");
+          for (const asset of ["app.js", "index.css"]) {
+            if (!fs.existsSync(asset)) {
+              console.error(`Missing asset file: ${asset}`);
+              process.exit(1);
+            }
+          }
+
+          if (!/<link[^>]+href=["']index\.css["'][^>]*>/i.test(html)) {
+            console.error("index.html does not reference index.css cleanly");
+            process.exit(1);
+          }
+
+          if (!/<script[^>]+src=["']app\.js["'][^>]*>/i.test(html)) {
+            console.error("index.html does not reference app.js cleanly");
+            process.exit(1);
+          }
+
+          console.log("Smoke checks passed: app.js syntax OK and index.html references app.js and index.css cleanly.");
+          EOF
