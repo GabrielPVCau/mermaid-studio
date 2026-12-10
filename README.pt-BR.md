@@ -5,6 +5,7 @@
 > **Editor & Visualizador Interativo em Tempo Real para Diagramas Mermaid.js** com renderização debounced ao vivo, canvas interativo de pan & zoom, 13 templates prontos de arquitetura e IA, temas dinâmicos, compartilhamento via URL hash e exportação de alta resolução (PNG/SVG) — sem necessidade de build.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://gabrielpvcau.github.io/mermaid-studio/)
+[![CI](https://img.shields.io/github/actions/workflow/status/GabrielPVCau/mermaid-studio/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/GabrielPVCau/mermaid-studio/actions/workflows/ci.yml)
 [![Mermaid.js](https://img.shields.io/badge/Mermaid.js-v10.9.1-ff3670?style=for-the-badge&logo=mermaid&logoColor=white)](https://mermaid.js.org/)
 [![Vanilla JS](https://img.shields.io/badge/Build-Vanilla%20JS%20%2F%20HTML5%20%2F%20CSS3-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)](#estrutura-do-projeto)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
